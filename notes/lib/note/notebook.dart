@@ -1,8 +1,24 @@
-import 'package:notes/note.dart';
+import 'package:notes/note/note.dart';
 
 class Notebook {
   List<Note> getNotes() {
     return _notebook;
+  }
+
+  void addNote(Note note) {
+    _notebook.add(note);
+  }
+
+  void updateNote(int id, Note newNote) {
+    int i = 0;
+    for (Note note in _notebook) {
+      if (note.id == id) {
+        _notebook[i] = newNote;
+        break;
+      }
+
+      i++;
+    }
   }
 
   final List<Note> _notebook = [
